@@ -1,0 +1,5 @@
+Pillow==12.3.0
+numpy==2.4.6
+potracer==0.0.4
+fonttools==4.66.0
+brotli==1.2.0

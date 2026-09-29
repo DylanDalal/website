@@ -1,0 +1,26 @@
+{
+  "family_name": "Dalal Handwriting",
+  "reference_size": [2048, 1246],
+  "column_edges": [0, 245, 460, 680, 900, 1120, 1340, 1560, 1780, 2048],
+  "rows": [
+    {"characters": "ABCDEFGHI", "top": 0, "bottom": 200, "baseline": 163},
+    {"characters": "JKLMNOPQ", "top": 200, "bottom": 390, "baseline": 357},
+    {"characters": "RSTUVWXYZ", "top": 390, "bottom": 610, "baseline": 550},
+    {"characters": "abcdefghi", "top": 610, "bottom": 835, "baseline": 784},
+    {"characters": "jklmnopq", "top": 835, "bottom": 1045, "baseline": 980},
+    {"characters": "rstuvwxyz", "top": 1045, "bottom": 1246, "baseline": 1174}
+  ],
+  "units_per_em": 1000,
+  "cap_height": 700,
+  "x_height": 480,
+  "side_bearing": 45,
+  "space_width": 280,
+  "threshold": 160,
+  "trace_width": 3072,
+  "speckle_area": 4,
+  "smoothing": 1.0,
+  "curve_tolerance": 0.2,
+  "normalize_baseline": true,
+  "slant": 0,
+  "glyph_overrides": {}
+}

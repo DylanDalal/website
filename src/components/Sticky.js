@@ -9,7 +9,9 @@ export default function StickyNavbar() {
   /* Pages with no tall hero: the navbar should appear after a short scroll
      rather than the 225vh the hero pages need. */
   const isShortHeroRoute =
-    location.pathname === "/web" || location.pathname === "/xbox";
+    location.pathname === "/web" ||
+    location.pathname === "/xbox" ||
+    location.pathname === "/font";
 
   useEffect(() => {
     const threshold = isShortHeroRoute

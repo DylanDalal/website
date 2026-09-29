@@ -12,6 +12,7 @@ import Web  from "./pages/Web";
 import BingoEdit from "./pages/EditBingo";
 import BingoPlay from "./pages/PlayBingo";
 import XboxDiagram from "./pages/XboxDiagram";
+import FontCreator from "./pages/FontCreator";
 
 import Bingo  from "./pages/RaveMusicalBingo";
 
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="bingo/edit" element={<BingoEdit />} />
             <Route path="bingo/play" element={<BingoPlay />} />
             <Route path="xbox" element={<XboxDiagram />} />
+            <Route path="font" element={<FontCreator />} />
         </Route>
 
         {/* unknown URLs → home */}
