@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Cohort film picker</title>
+    <link rel="icon" href="/favicon3.png" />
+    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/cohort/style.css" />
+    <script type="module" src="/cohort/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Six films, one logo</h1>
+      <p id="who" class="who" hidden><span id="me"></span> <button id="out" class="link" type="button">Sign out</button></p>
+    </header>
+
+    <main>
+      <form id="gate" class="gate" hidden>
+        <label for="code">Your code</label>
+        <div class="row">
+          <input id="code" type="password" autocomplete="current-password" required />
+          <button class="go">Sign in</button>
+        </div>
+        <p class="says" id="gate-says" role="alert"></p>
+      </form>
+
+      <p id="shut" class="shut" hidden></p>
+
+      <div id="room" hidden>
+        <section aria-labelledby="h-reels">
+          <h2 id="h-reels">Reels</h2>
+          <p class="hint" id="reel-hint"></p>
+          <ol id="reels" class="reels"></ol>
+        </section>
+
+        <section aria-labelledby="h-shelf">
+          <div class="bar">
+            <h2 id="h-shelf">Films</h2>
+            <button id="add" class="quiet" type="button">Add a film</button>
+            <input id="file" type="file" accept="video/*,.mov,.mkv" hidden />
+          </div>
+          <ul id="shelf" class="shelf"></ul>
+          <p id="shelf-empty" class="empty" hidden>No films yet. Add one to start.</p>
+        </section>
+
+        <section aria-labelledby="h-render">
+          <h2 id="h-render">Render</h2>
+          <form id="ask" class="ask">
+            <fieldset>
+              <legend class="sr">Quality</legend>
+              <label><input type="radio" name="quality" value="preview" checked /> <span><b>Preview</b> Small and rough, to check the films</span></label>
+              <label><input type="radio" name="quality" value="full" /> <span><b>Full quality</b> The finished size, and much slower</span></label>
+            </fieldset>
+            <div class="send">
+              <button class="go" id="send">Render on the PC</button>
+              <p id="pc" class="pc"></p>
+            </div>
+          </form>
+          <p class="says" id="ask-says" role="alert"></p>
+          <ul id="renders" class="renders"></ul>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="cutter" aria-labelledby="h-cut">
+      <form method="dialog" id="cut">
+        <h2 id="h-cut">Pick five seconds</h2>
+        <video id="film" muted playsinline preload="auto"></video>
+        <label for="start">Starts at <output id="at">0:00.0</output></label>
+        <input id="start" type="range" min="0" max="0" step="0.05" value="0" />
+        <label for="name">Film name</label>
+        <input id="name" maxlength="80" required autocomplete="off" />
+        <p class="says" id="cut-says" role="alert"></p>
+        <div class="row">
+          <button class="go" id="take" value="take">Add film</button>
+          <button class="quiet" id="drop" type="button">Cancel</button>
+        </div>
+        <progress id="took" max="1" value="0" hidden></progress>
+      </form>
+    </dialog>
+  </body>
+</html>
