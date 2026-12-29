@@ -180,14 +180,16 @@ async function takeStills(start, tell) {
     if (!taking) return null;
     await jump(Math.min(film.duration - 0.001, start + (i + 0.5) / FPS)); // the middle of each frame, clear of its edges
     c.drawImage(film, 0, 0, canvas.width, canvas.height);
-    stills.push(await jpeg(canvas, QUALITY));
+    stills.push(jpeg(canvas, QUALITY)); // copies the canvas now, so the next frame needn't wait for it
+    if (i % 8 === 7) await stills[i];
     tell((i + 1) / count);
   }
+  const done = await Promise.all(stills);
   const small = el("canvas", { width: 480, height: 270 }), s = small.getContext("2d");
-  const first = await createImageBitmap(stills[Math.floor(count / 2)]);
+  const first = await createImageBitmap(done[Math.floor(count / 2)]);
   const k = Math.max(480 / first.width, 270 / first.height);
   s.drawImage(first, (480 - first.width * k) / 2, (270 - first.height * k) / 2, first.width * k, first.height * k);
-  return { stills, poster: await jpeg(small, 0.8), width: canvas.width, height: canvas.height };
+  return { stills: done, poster: await jpeg(small, 0.8), width: canvas.width, height: canvas.height };
 }
 
 $("cut").addEventListener("submit", async (event) => {
