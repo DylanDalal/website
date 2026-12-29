@@ -52,12 +52,12 @@ input:not([type="radio"], [type="range"], [type="file"]) { background: rgb(0 0 0
 
 /* The six reels, in the order the camera meets them, red to purple as in the animation. */
 .reels { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(0.75rem, 2vw, 1.75rem); }
-.reels li:nth-child(1) { --reel: #ff4b3e; }
-.reels li:nth-child(2) { --reel: #ff9a3c; }
-.reels li:nth-child(3) { --reel: #ffd84a; }
-.reels li:nth-child(4) { --reel: #4fd08a; }
-.reels li:nth-child(5) { --reel: #4b9bff; }
-.reels li:nth-child(6) { --reel: #b06bff; }
+.reels li:nth-child(1) { --reel: #ff1a24; }
+.reels li:nth-child(2) { --reel: #ff730f; }
+.reels li:nth-child(3) { --reel: #ffdc1a; }
+.reels li:nth-child(4) { --reel: #1acc59; }
+.reels li:nth-child(5) { --reel: #1a66ff; }
+.reels li:nth-child(6) { --reel: #9e26ff; }
 .reel { display: grid; gap: 0.6rem; width: 100%; padding: 0; text-align: center; border-radius: 12px; }
 .disc { position: relative; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--reel); overflow: hidden; background: rgb(0 0 0 / 0.3); display: grid; place-items: center; }
 .disc img { width: 100%; height: 100%; object-fit: cover; }
